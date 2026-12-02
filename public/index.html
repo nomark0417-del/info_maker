@@ -276,6 +276,7 @@
           <div class="flex flex-wrap gap-1.5">
             <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="training">🎓 직무연수 안내</button>
             <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="council">🤝 협의회 회의 안내</button>
+            <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="guestSeat">🪑 참석자(타기관) 지정석</button>
             <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="seminar">🎉 행사·세미나 안내</button>
             <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="direction">➡️ 행사장 방향 안내</button>
             <button type="button" class="preset-btn text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition" data-preset="registration">📋 등록·접수처 안내</button>
@@ -719,6 +720,7 @@
             <select id="select-save-category" class="col-span-1 text-xs px-2 py-1.5 rounded-lg border border-indigo-300 bg-white font-semibold text-slate-700">
               <option value="연수안내">🎓 연수안내</option>
               <option value="협의회">🤝 협의회</option>
+              <option value="좌석안내">🪑 좌석안내</option>
               <option value="행사안내">🎉 행사안내</option>
               <option value="방향안내">➡️ 방향안내</option>
               <option value="일반안내">📋 일반안내</option>
@@ -748,6 +750,7 @@
             <option value="ALL">전체 분류</option>
             <option value="연수안내">🎓 연수안내</option>
             <option value="협의회">🤝 협의회</option>
+            <option value="좌석안내">🪑 좌석안내</option>
             <option value="행사안내">🎉 행사안내</option>
             <option value="방향안내">➡️ 방향안내</option>
             <option value="일반안내">📋 일반안내</option>
@@ -1143,6 +1146,35 @@
         iconSize: 64,
         titleSize: 38
       },
+      guestSeat: {
+        category: '좌석안내',
+        orientation: 'landscape',
+        badge: 'RESERVED SEAT · 타기관 참석자 전용',
+        title: '참석자(타기관)\n지정 좌석',
+        subtitle: '타기관 참석자분들을 위한 전용 지정석입니다.\n일반 참석자분께서는 다른 빈 좌석을 이용해 주시기 바랍니다.',
+        showInfoCard: false,
+        infoRows: [
+          { label: '구 분', value: '타기관 참석자 전용 지정석' },
+          { label: '소속기관', value: '(필요 시 참석 기관명 입력)' },
+          { label: '안 내', value: '관계자 외 착석 삼가 (일반석 이용)' }
+        ],
+        bullets: [],
+        bulletStyle: 'check',
+        footerOrg: '행사운영본부',
+        footerContact: '안내데스크 문의',
+        showDate: true,
+        showIcon: false,
+        theme: 'formal',
+        surfaceStyle: 'classic',
+        icon: 'users',
+        font: 'font-pretendard',
+        align: 'text-center',
+        frame: 'solid-bold',
+        badgeSize: 20,
+        titleSize: 82,
+        titleLineHeight: 1.18,
+        subtitleSize: 21
+      },
       seminar: {
         category: '행사안내',
         orientation: 'landscape',
@@ -1450,6 +1482,17 @@
     // --- AI Mood Analysis Engine ---
     function analyzeMood(title, subtitle) {
       const combined = (title + ' ' + subtitle).toLowerCase();
+
+      if (/타기관|지정\s*석|지정\s*좌석|전용\s*좌석|명패|테이블\s*비치/.test(combined)) {
+        return {
+          theme: 'formal',
+          icon: 'users',
+          tag: '🪑 좌석 / 지정석 안내 감지',
+          desc: '타기관·외부 참석자 좌석 구분 문구입니다. 차분하고 명확한 딥 네이비 테마와 볼드 테두리 프레임을 추천합니다.',
+          font: 'font-pretendard',
+          frame: 'solid-bold'
+        };
+      }
 
       if (/연수|교육|강의|강습|아카데미|수강|교원|직무/.test(combined)) {
         return {
